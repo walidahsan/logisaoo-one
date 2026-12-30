@@ -1,0 +1,481 @@
+@import "tailwindcss";
+
+:root {
+  --blue: #42a5f5;
+  --blue-mid: #1976d2;
+  --blue-deep: #0d47a1;
+  --brand-gradient: linear-gradient(115deg, var(--blue) 0%, var(--blue-mid) 100%);
+  --button-gradient: linear-gradient(115deg, var(--blue-mid) 0%, var(--blue-deep) 100%);
+  --p: 0;
+}
+
+@theme inline {
+  --color-ground: #020202;
+  --color-panel: #06070c;
+  --color-soft: #a9adb8;
+  --color-dim: #8b909c;
+  --color-brand: #42a5f5;
+  --color-brand-mid: #1976d2;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-red-hat);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background: #020202;
+  scroll-behavior: smooth;
+  scrollbar-color: #2b3445 #020202;
+}
+
+body {
+  overflow-x: clip;
+  color: #ededed;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--blue-mid);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-red-hat), sans-serif;
+    font-style: italic;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 0.96;
+    color: #fff;
+  }
+
+  .label {
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .brand-text {
+    background: var(--brand-gradient);
+    background-clip: text;
+    color: transparent;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  /* Two opposite corners cut off: the shape used by every button and card. */
+  .cut {
+    --c: 18px;
+    clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c));
+  }
+  .cut-sm {
+    --c: 10px;
+  }
+  .cut-lg {
+    --c: 32px;
+  }
+
+  /* A cut shape with a 1px edge that follows the cut. */
+  .panel {
+    position: relative;
+    isolation: isolate;
+    background: var(--edge, #23262f);
+  }
+  .panel::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    background: var(--fill, #06070c);
+    clip-path: inherit;
+  }
+
+  /* A word sliced in two, with the halves slightly out of line. */
+  .slice {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+    padding-right: 0.08em;
+    margin-right: -0.08em;
+  }
+  .slice > span {
+    display: block;
+    padding-right: 0.08em;
+    background: var(--brand-gradient);
+    background-clip: text;
+    color: transparent;
+  }
+  .slice > span:first-child {
+    clip-path: polygon(0 -10%, 110% -10%, 110% 50%, 0 61%);
+    transform: translateX(0.035em);
+    animation: slip 7s var(--ease-out-expo) infinite;
+  }
+  .slice > span:last-child {
+    position: absolute;
+    inset: 0;
+    clip-path: polygon(0 62.5%, 110% 51.5%, 110% 115%, 0 115%);
+    transform: translateX(-0.02em);
+  }
+
+  .grid-lines {
+    background-image: linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .hero-grid {
+    background-image: linear-gradient(rgb(66 165 245 / 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(66 165 245 / 0.1) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(ellipse 75% 65% at 65% 45%, #000, transparent);
+  }
+
+  .field {
+    width: 100%;
+    background: #0c0f17;
+    border: 1px solid #5b6476;
+    padding: 0.75rem 0.875rem;
+    color: #fff;
+    font-size: 1rem;
+    color-scheme: dark;
+  }
+  .field:focus-visible {
+    border-color: var(--blue);
+    outline-offset: 0;
+  }
+}
+
+/* Mouse pointer: a sharp arrowhead, blue over anything clickable. */
+@media (hover: hover) and (pointer: fine) {
+  html {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M3 3 27 13.5 16.5 16.5 13.5 27Z' fill='%23fff' stroke='%231976d2' stroke-width='2' stroke-linejoin='miter'/%3E%3C/svg%3E") 3 3, auto;
+  }
+  a,
+  button,
+  summary,
+  label,
+  input[type="checkbox"],
+  .scrollbar {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M3 3 27 13.5 16.5 16.5 13.5 27Z' fill='%231976d2' stroke='%23fff' stroke-width='2' stroke-linejoin='miter'/%3E%3C/svg%3E") 3 3, pointer;
+  }
+  input:not([type="checkbox"]),
+  textarea {
+    cursor: text;
+  }
+}
+
+.cursor-trail > span {
+  position: absolute;
+  top: -17px;
+  left: -17px;
+  width: 34px;
+  height: 34px;
+  rotate: 45deg;
+  border: 1.5px solid var(--blue);
+  transition:
+    scale 0.3s var(--ease-out-expo),
+    rotate 0.4s var(--ease-out-expo),
+    opacity 0.2s,
+    background-color 0.2s;
+}
+.cursor-trail[data-state="idle"] > span {
+  opacity: 0.6;
+}
+.cursor-trail[data-state="link"] > span {
+  rotate: 135deg;
+  scale: 1.45;
+  background: rgb(66 165 245 / 0.14);
+}
+.cursor-trail[data-pressed] > span {
+  scale: 0.75;
+}
+.cursor-trail[data-state="hidden"] > span {
+  opacity: 0;
+  scale: 0.4;
+}
+
+/* The themed scroll bar replaces the browser's only for mouse users, once its script is running. */
+.scrollbar {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 48rem) {
+  .scrollbar {
+    display: block;
+  }
+  html.custom-scrollbar {
+    scrollbar-width: none;
+  }
+}
+@media print {
+  .scrollbar,
+  .cursor-trail {
+    display: none;
+  }
+}
+dialog,
+textarea,
+#helper {
+  scrollbar-width: thin;
+  scrollbar-color: var(--blue-mid) #10141d;
+}
+
+/* Long text on the legal pages. */
+.legal {
+  max-width: 46rem;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: #d3d6dd;
+}
+.legal h2 {
+  margin: 3.5rem 0 1rem;
+  scroll-margin-top: 7rem;
+  font-family: var(--font-red-hat), sans-serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: 1.75rem;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #fff;
+}
+.legal h3 {
+  margin: 2rem 0 0.5rem;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  color: #fff;
+}
+.legal p,
+.legal ul,
+.legal table {
+  margin-bottom: 1.125rem;
+}
+.legal li {
+  position: relative;
+  margin-bottom: 0.5rem;
+  padding-left: 1.5rem;
+}
+.legal li::before {
+  content: "";
+  position: absolute;
+  top: 0.7em;
+  left: 0.125rem;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  rotate: 45deg;
+  background: var(--blue);
+}
+.legal strong {
+  color: #fff;
+}
+.legal a {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: var(--blue);
+  text-underline-offset: 0.25em;
+}
+.legal a:hover {
+  color: var(--blue);
+}
+.legal table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+.legal th,
+.legal td {
+  padding: 0.75rem 1rem 0.75rem 0;
+  border-bottom: 1px solid #2a2f3b;
+  text-align: left;
+  vertical-align: top;
+}
+.legal th {
+  color: #fff;
+}
+@media (min-width: 40.01rem) {
+  .legal td:first-child {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 40rem) {
+  .legal thead {
+    display: none;
+  }
+  .legal tr {
+    display: block;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #2a2f3b;
+  }
+  .legal td {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    padding: 0.25rem 0;
+    border: 0;
+  }
+  .legal td::before {
+    content: attr(data-label);
+    color: #8b909c;
+  }
+}
+
+/* Loading screen, CSS only so it can never get stuck. */
+@property --n {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+.preloader {
+  animation: lift 0.7s cubic-bezier(0.76, 0, 0.24, 1) 1.75s forwards;
+}
+.preloader-count::before {
+  counter-reset: n var(--n);
+  content: counter(n, decimal-leading-zero);
+  animation: count 1.6s cubic-bezier(0.5, 0, 0.3, 1) forwards;
+}
+.preloader-fill {
+  animation: fill 1.6s cubic-bezier(0.5, 0, 0.3, 1) forwards;
+}
+.preloader-line {
+  animation: draw 1.6s cubic-bezier(0.5, 0, 0.3, 1) forwards;
+}
+html[data-intro-seen] .preloader {
+  display: none;
+}
+@keyframes lift {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+@keyframes count {
+  to {
+    --n: 100;
+  }
+}
+@keyframes fill {
+  from {
+    clip-path: inset(-10% 100% -10% 0);
+  }
+  to {
+    clip-path: inset(-10% -5% -10% 0);
+  }
+}
+@keyframes draw {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes slip {
+  0%,
+  86%,
+  100% {
+    transform: translateX(0.035em);
+  }
+  90% {
+    transform: translateX(-0.05em);
+  }
+  94% {
+    transform: translateX(0.07em);
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes float {
+  50% {
+    translate: 0 -14px;
+  }
+}
+@keyframes ping-soft {
+  from {
+    opacity: 0.7;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 2.4;
+  }
+}
+@keyframes blink {
+  0%,
+  92%,
+  100% {
+    scale: 1 1;
+  }
+  96% {
+    scale: 1 0.1;
+  }
+}
+@keyframes grow-x {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes wipe-in {
+  from {
+    clip-path: polygon(0 0, 0 0, -20% 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 120% 0, 100% 100%, 0 100%);
+  }
+}
+
+.marquee {
+  animation: marquee 44s linear infinite;
+}
+.marquee-reverse {
+  animation: marquee 44s linear infinite reverse;
+}
+.marquee-fast {
+  animation: marquee 24s linear infinite;
+}
+.swap-in {
+  animation: swap-in 0.6s var(--ease-out-expo);
+}
+.wipe-in {
+  animation: wipe-in 0.9s var(--ease-out-expo);
+}
+
+/* Entrances tied to scroll. Browsers without support simply show the content. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(44px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .preloader {
+    display: none;
+  }
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
